@@ -169,9 +169,9 @@ test("keeps the archive focused on television and uses descriptive link titles",
     source("app/globals.css"),
   ]);
   const featuredMedia = archive.match(/const featuredMedia = \[([\s\S]*?)\] as const;/)?.[1] ?? "";
-  const fullArchive = archive.match(/const fullArchive = \[([\s\S]*?)\n\];/)?.[1] ?? "";
+  const fullArchive = archive.match(/const fullArchive: ArchiveGroup\[\] = \[([\s\S]*?)\n\];/)?.[1] ?? "";
   const publications = fullArchive.match(/title: "Publicaciones",([\s\S]*?)title: "Entrevistas"/)?.[1] ?? "";
-  const interviews = fullArchive.match(/title: "Entrevistas",([\s\S]*?)title: "Documentales y directos"/)?.[1] ?? "";
+  const interviews = fullArchive.match(/title: "Entrevistas",([\s\S]*?)title: "Documentales"/)?.[1] ?? "";
 
   assert.match(archive, /En la televisión\./i);
   assert.doesNotMatch(archive, /En los medios\.|const institutions|trajectory-section/i);
@@ -205,8 +205,9 @@ test("keeps the archive focused on television and uses descriptive link titles",
     fullArchive.indexOf('title: "Historia de la Moda · Andalucía es moda"'),
     fullArchive.indexOf('title: "Publicaciones"'),
     fullArchive.indexOf('title: "Entrevistas"'),
-    fullArchive.indexOf('title: "Documentales y directos"'),
-    fullArchive.indexOf('title: "Citas y fuentes"'),
+    fullArchive.indexOf('title: "Documentales"'),
+    fullArchive.indexOf('title: "Conversaciones con profesionales de la moda"'),
+    fullArchive.indexOf('title: "Colaboraciones como especialista"'),
     fullArchive.indexOf('title: "Dirección de arte"'),
   ];
   assert.ok(groupOrder.every((position) => position >= 0));
@@ -227,5 +228,11 @@ test("keeps the archive focused on television and uses descriptive link titles",
   assert.match(archive, /carlos-la-memoria\.jpg/);
   assert.match(archive, /Hablando de moda con Erea Louro/i);
   assert.match(archive, /compan%cc%83ia-laseda-por-kiko-lozano/i);
+  assert.doesNotMatch(archive, /Citas y fuentes|Documentales y directos|En papel y en radio/i);
+  assert.match(archive, /Documental «Manos invisibles»[^\]]*NBmyPMqVPHY/);
+  assert.match(archive, /title: "Colaboraciones como especialista",\s*audio: \{[\s\S]*?radio-euskadi/);
+  for (const number of ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15"]) {
+    assert.match(archive, new RegExp(`/images/press/${number}-[a-z0-9-]+\\.webp`), `recorte ${number}`);
+  }
   assert.doesNotMatch(archive, /Hablando de moda con Nerea Lobo/i);
 });

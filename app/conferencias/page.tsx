@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageIntro } from "../components/PageIntro";
 import { Reveal } from "../components/Reveal";
-import { conferences } from "../data/content";
+import { conferences, recentTalks } from "../data/content";
 
 export const metadata: Metadata = {
   title: "Conferencias",
@@ -13,6 +13,7 @@ const verifiedConferenceVideos: Record<
   string,
   { videoId: string; date: string; displayDate?: string; dateLabel?: string }
 > = {
+  CNTZhr29hXU: { videoId: "CNTZhr29hXU", date: "2026-06-10" },
   "mam-2026": { videoId: "wUzjeWzRTWQ", date: "2026-04-16" },
   KhFMU8wAqEI: { videoId: "KhFMU8wAqEI", date: "2024-05-16" },
   AN1LkIq0SAA: {
@@ -32,6 +33,17 @@ const verifiedConferenceVideos: Record<
     displayDate: "2011",
   },
 };
+
+const longDate = new Intl.DateTimeFormat("es-ES", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+function formatLongDate(date: string) {
+  return longDate.format(new Date(`${date}T00:00:00Z`));
+}
 
 function formatDate(date: string) {
   const [year, month, day] = date.split("-");
@@ -95,6 +107,29 @@ export default function ConferencesPage() {
             allowFullScreen
           />
         </Reveal>
+      </section>
+
+      <section className="recent-talks shell section-pad" aria-labelledby="recent-talks-title">
+        <div className="recent-talks-heading">
+          <p className="eyebrow">Agenda reciente</p>
+          <h2 id="recent-talks-title">Las últimas.</h2>
+          <p>Conferencias y mesas redondas impartidas en los últimos meses.</p>
+        </div>
+
+        <ol className="recent-talks-list">
+          {recentTalks.map((talk, index) => (
+            <Reveal as="li" className="recent-talk" key={talk.href} delay={index * 45}>
+              <a href={talk.href} target="_blank" rel="noreferrer">
+                <time dateTime={talk.date}>{formatLongDate(talk.date)}</time>
+                <div>
+                  <p>{talk.kind}</p>
+                  <h3>{talk.title}</h3>
+                  <span>{talk.venue}</span>
+                </div>
+              </a>
+            </Reveal>
+          ))}
+        </ol>
       </section>
 
       <div className="shell section-pad-sm">

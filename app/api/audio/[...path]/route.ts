@@ -1,3 +1,9 @@
+import { env } from "cloudflare:workers";
+
+type AssetFetcher = {
+  fetch(input: string, init?: RequestInit): Promise<Response>;
+};
+
 type AudioRouteContext = {
   params: Promise<{ path: string[] }>;
 };
@@ -6,8 +12,13 @@ type AudioRouteContext = {
  * Los estáticos de la web se sirven siempre enteros: una petición con `Range`
  * recibe un 200 con el archivo completo. Para una imagen da igual, pero con un
  * corte de radio de veintidós minutos impide adelantar a un punto que todavía
- * no se ha descargado. Esta ruta pide el archivo a su propio origen y responde
- * 206 con el fragmento solicitado.
+ * no se ha descargado. Esta ruta lee el archivo de los estáticos del Worker y
+ * responde 206 con el fragmento solicitado.
+ *
+ * En producción el MP3 se pide al binding `ASSETS`: un Worker en dominio propio
+ * no puede pedirse a sí mismo por HTTP (esa petición devolvía 404 y el audio no
+ * sonaba). Si el binding no está o no tiene el archivo, como en desarrollo, se
+ * recurre al propio origen.
  */
 const ALLOWED_KEY = /^[a-z0-9][a-z0-9-]*\.mp3$/;
 
@@ -47,9 +58,14 @@ export async function GET(request: Request, context: AudioRouteContext) {
   }
 
   const rangeHeader = request.headers.get("range");
-  const upstream = await fetch(new URL(`/audio/${key}`, request.url), {
-    headers: rangeHeader ? { Range: rangeHeader } : undefined,
-  });
+  const assetUrl = new URL(`/audio/${key}`, request.url);
+  const init = { headers: rangeHeader ? { Range: rangeHeader } : undefined };
+  const assets = (env as unknown as { ASSETS?: AssetFetcher }).ASSETS;
+
+  let upstream = await assets?.fetch(assetUrl.href, init).catch(() => undefined);
+  if (!upstream || (upstream.status !== 200 && upstream.status !== 206)) {
+    upstream = await fetch(assetUrl, init);
+  }
   if (upstream.status !== 200 && upstream.status !== 206) {
     return new Response("Not found", { status: 404 });
   }

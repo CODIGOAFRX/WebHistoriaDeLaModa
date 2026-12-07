@@ -819,9 +819,9 @@ test(
     try {
       await page.goto(`${baseUrl}/archivo`, { waitUntil: "domcontentloaded" });
       const groups = page.locator("details.archive-group");
-      assert.equal(await groups.count(), 6);
+      assert.equal(await groups.count(), 7);
 
-      for (let index = 0; index < 6; index += 1) {
+      for (let index = 0; index < 7; index += 1) {
         const group = groups.nth(index);
         const summary = group.locator("summary");
         const initiallyOpen = await group.evaluate((element) => element.open);
@@ -830,7 +830,10 @@ test(
         await summary.click();
         assert.equal(await group.evaluate((element) => element.open), initiallyOpen);
         if (!initiallyOpen) await summary.click();
-        assert.ok(await group.locator(".archive-links a[href]").count(), "an open group needs links");
+        assert.ok(
+          await group.locator(".archive-links a[href], .archive-links audio[src]").count(),
+          "an open group needs links",
+        );
       }
     } finally {
       await context.close();

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageIntro } from "../components/PageIntro";
 import { Reveal } from "../components/Reveal";
 import { collaborations } from "../data/content";
+import { PressGallery, type PressClipping } from "./PressGallery";
 
 export const metadata: Metadata = {
   title: "Archivo y trayectoria",
@@ -58,6 +59,20 @@ const featuredMedia = [
 ] as const;
 
 const archiveCollaborations = [
+  {
+    outlet: "Fashion Fashionae · Temporada 3",
+    title: "Y Zara resucitó a Galliano",
+    year: "2026",
+    kind: "Podcast",
+    href: "https://open.spotify.com/episode/2tXuuNXpz2VlHbQ1yxdxwW",
+  },
+  {
+    outlet: "RNE · Un idioma sin fronteras",
+    title: "Diccionario de moda: Carlos Sánchez de Medina",
+    year: "2026",
+    kind: "Radio",
+    href: "https://www.rtve.es/play/audios/un-idioma-sin-fronteras/diccionario-moda-carlos-sanchez-medina/17259088/",
+  },
   ...collaborations,
   {
     outlet: "El Confidencial · Pausa",
@@ -68,7 +83,14 @@ const archiveCollaborations = [
   },
 ] as const;
 
-const fullArchive = [
+type ArchiveGroup = {
+  title: string;
+  items: [label: string, href: string][];
+  /** Corte sin enlace público, que se escucha aquí mismo. */
+  audio?: { label: string; detail: string; src: string };
+};
+
+const fullArchive: ArchiveGroup[] = [
   {
     title: "Historia de la Moda · Andalucía es moda",
     items: [
@@ -106,10 +128,18 @@ const fullArchive = [
     ],
   },
   {
-    title: "Documentales y directos",
+    title: "Documentales",
     items: [
-      ["Documental · Archivo audiovisual", "https://www.youtube.com/watch?v=NBmyPMqVPHY"],
+      ["Documental «Manos invisibles»", "https://www.youtube.com/watch?v=NBmyPMqVPHY"],
       ["Geópolis · RTVE", "https://www.rtve.es/television/20240411/geopolis-geopolitica-cosmetica/16053583.shtml"],
+    ],
+  },
+  {
+    title: "Conversaciones con profesionales de la moda",
+    items: [
+      ["Directo con Helena Barquilla", "https://www.youtube.com/watch?v=IlBhnddOJh8&t=20s"],
+      ["Cleopatra. Moda, mitos y leyendas", "https://www.youtube.com/watch?v=_hxg0z9VMh4&t=53s"],
+      ["Recuperando tradiciones asturianas, directo con Kös", "https://www.youtube.com/watch?v=FTqhDjWrrD4&t=9s"],
       ["Schiaparelli versus Chanel, con Anita Ruiz", "https://www.youtube.com/watch?v=wZPdEUWGKQU&t=1559s"],
       ["La top model de los 90 con Andy Esmoda", "https://www.youtube.com/watch?v=45hwEC5ov04&t=20s"],
       ["Hablando de moda con Pedro Mansilla", "https://www.youtube.com/watch?v=duf4HO6-Rco&t=67s"],
@@ -117,8 +147,14 @@ const fullArchive = [
     ],
   },
   {
-    title: "Citas y fuentes",
+    title: "Colaboraciones como especialista",
+    audio: {
+      label: "Radio Euskadi · De cintura para abajo: el final del pantalón pitillo",
+      detail: "Radio · 22 min",
+      src: "/api/audio/radio-euskadi-de-cintura-para-abajo-pitillos.mp3",
+    },
     items: [
+      ["Onda Cero · Julia en la Onda: colaboración como experto", "https://www.ondacero.es/programas/julia-en-la-onda/programas-completos/julia-onda-22112026_202611226b030b3cc0d5c85b96c4975a.html"],
       ["The New York Times · Spain's Preppies Conservatives Are Having a Moment", "https://www.nytimes.com/2026/09/18/world/europe/spain-conservative-culture-cayetano.html?unlocked_article_code=1.CFE.NHzx.GfNMXQ7NQoGo"],
       ["El País ICON · Un hombre con abanico", "https://elpais.com/icon/2025-08-10/un-hombre-con-abanico-pierde-su-masculinidad-fragil-por-que-sigue-siendo-un-complemento-asociado-a-lo-femenino.html"],
       ["¡HOLA! Fashion · Estética flapper", "https://www.hola.com/fashion/tendencias/2022011272771/estetica-flapper-vestidos-flecos/"],
@@ -139,6 +175,171 @@ const fullArchive = [
       ["Editorial Escuela Española · Emilio López", "https://www.thefashionroute.com/Editoriales-moda/Editorial-Escuela-Espanola-by-Emilio-Lopez.html"],
       ["Editorial Compañía Laseda · Kiko Lozano", "https://kluidmagazine.com/editoriales/descubre-la-editorial-compan%cc%83ia-laseda-por-kiko-lozano/"],
     ],
+  },
+];
+
+const pressClippings: PressClipping[] = [
+  {
+    id: "telva",
+    outlet: "TELVA",
+    date: "Octubre 2026",
+    kind: "Revista",
+    titles: ["Foto datada: 1995, Gwyneth Paltrow"],
+    image: { src: "/images/media/telva-foto-datada-gwyneth-paltrow.webp", width: 1600, height: 2105 },
+    large: "/images/media/telva-foto-datada-gwyneth-paltrow.webp",
+    alt: "Página de la sección Foto datada de TELVA firmada por Carlos Sánchez de Medina Alcina, con una imagen de Gwyneth Paltrow en 1995",
+    description:
+      "Invitado en la sección Foto datada para revisar el minimalismo de los noventa a partir de una imagen de Gwyneth Paltrow vestida de Calvin Klein.",
+  },
+  {
+    id: "10",
+    outlet: "La Guía de Moda",
+    date: "Octubre 2019",
+    kind: "Artículo",
+    titles: ["Más de un siglo detrás de una capa"],
+    image: { src: "/images/press/10-mas-de-un-siglo-detras-de-una-capa.webp", width: 960, height: 720 },
+    large: "/images/press/10-mas-de-un-siglo-detras-de-una-capa-grande.webp",
+    alt: "Páginas de La Guía de Moda con el artículo «Más de un siglo detrás de una capa», de Carlos Sánchez de Medina",
+  },
+  {
+    id: "11",
+    outlet: "La Guía de Moda",
+    date: "Abril 2019",
+    kind: "Artículo",
+    titles: ["Paco Pomet, el surrealista silencioso"],
+    image: { src: "/images/press/11-paco-pomet.webp", width: 960, height: 720 },
+    large: "/images/press/11-paco-pomet-grande.webp",
+    alt: "Páginas de La Guía de Moda con el artículo «Paco Pomet, el surrealista silencioso», de Carlos Sánchez de Medina",
+  },
+  {
+    id: "12",
+    outlet: "La Guía de Moda",
+    date: "Octubre 2018",
+    kind: "Artículo",
+    titles: ["Universo Fortuny en 10 claves imprescindibles"],
+    image: { src: "/images/press/12-universo-fortuny.webp", width: 960, height: 640 },
+    large: "/images/press/12-universo-fortuny-grande.webp",
+    alt: "Páginas de La Guía de Moda con el artículo «Universo Fortuny en 10 claves imprescindibles», de Carlos Sánchez de Medina",
+  },
+  {
+    id: "13",
+    outlet: "La Guía de Moda",
+    date: "Abril 2018",
+    kind: "Artículo",
+    titles: ["Rojo Fortuny"],
+    image: { src: "/images/press/13-rojo-fortuny-la-guia-de-moda.webp", width: 960, height: 640 },
+    large: "/images/press/13-rojo-fortuny-la-guia-de-moda-grande.webp",
+    alt: "Páginas de La Guía de Moda con el artículo «Rojo Fortuny», de Carlos Sánchez de Medina",
+  },
+  {
+    id: "01",
+    outlet: "Pasarela Flamenca Granada",
+    date: "Abril 2023",
+    kind: "Artículo",
+    titles: ["¿Por qué vestir de flamenca?"],
+    image: { src: "/images/press/01-por-que-vestir-de-flamenca.webp", width: 676, height: 960 },
+    large: "/images/press/01-por-que-vestir-de-flamenca-grande.webp",
+    alt: "Páginas de Pasarela Flamenca Granada con el artículo «¿Por qué vestir de flamenca?», de Carlos Sánchez de Medina",
+  },
+  {
+    id: "02",
+    outlet: "Ideal",
+    date: "Octubre 2017",
+    kind: "Entrevista",
+    titles: ["La visibilidad del talento es fundamental"],
+    image: { src: "/images/press/02-ideal-visibilidad-del-talento.webp", width: 744, height: 960 },
+    large: "/images/press/02-ideal-visibilidad-del-talento-grande.webp",
+    alt: "Páginas de Ideal con la entrevista «La visibilidad del talento es fundamental», de Carlos Sánchez de Medina",
+  },
+  {
+    id: "03",
+    outlet: "El Intercambiador Express",
+    date: "Abril 2015",
+    kind: "2 artículos",
+    titles: ["Isidro Ferrer, fuera de carta", "El ebook lo inventó una gallega"],
+    image: { src: "/images/press/03-isidro-ferrer-ebook.webp", width: 960, height: 720 },
+    large: "/images/press/03-isidro-ferrer-ebook-grande.webp",
+    alt: "Páginas de El Intercambiador Express con los artículos «Isidro Ferrer, fuera de carta», «El ebook lo inventó una gallega», de Carlos Sánchez de Medina",
+  },
+  {
+    id: "04",
+    outlet: "El Intercambiador Express",
+    date: "Abril 2015",
+    kind: "Artículo",
+    titles: ["Paco y Manolo, camino de ida para una fotografía sincera"],
+    image: { src: "/images/press/04-paco-y-manolo.webp", width: 654, height: 960 },
+    large: "/images/press/04-paco-y-manolo-grande.webp",
+    alt: "Páginas de El Intercambiador Express con el artículo «Paco y Manolo, camino de ida para una fotografía sincera», de Carlos Sánchez de Medina",
+  },
+  {
+    id: "05",
+    outlet: "El Intercambiador Express",
+    date: "Abril 2016",
+    kind: "Artículo",
+    titles: ["Rubén Gómez, camino de ida para una moda sincera"],
+    image: { src: "/images/press/05-ruben-gomez.webp", width: 656, height: 960 },
+    large: "/images/press/05-ruben-gomez-grande.webp",
+    alt: "Páginas de El Intercambiador Express con el artículo «Rubén Gómez, camino de ida para una moda sincera», de Carlos Sánchez de Medina",
+  },
+  {
+    id: "06",
+    outlet: "El Intercambiador Express",
+    date: "Febrero 2017",
+    kind: "2 artículos",
+    titles: ["Arqueología didáctica en Granada", "La trascendente escuela de Ulm"],
+    image: { src: "/images/press/06-arqueologia-didactica-ulm.webp", width: 768, height: 960 },
+    large: "/images/press/06-arqueologia-didactica-ulm-grande.webp",
+    alt: "Páginas de El Intercambiador Express con los artículos «Arqueología didáctica en Granada», «La trascendente escuela de Ulm», de Carlos Sánchez de Medina",
+  },
+  {
+    id: "07",
+    outlet: "El Intercambiador Express",
+    date: "Abril 2015",
+    kind: "Artículo",
+    titles: ["Escuela de Arte de Algeciras, una torre de marfil"],
+    image: { src: "/images/press/07-escuela-de-arte-de-algeciras.webp", width: 720, height: 960 },
+    large: "/images/press/07-escuela-de-arte-de-algeciras-grande.webp",
+    alt: "Páginas de El Intercambiador Express con el artículo «Escuela de Arte de Algeciras, una torre de marfil», de Carlos Sánchez de Medina",
+  },
+  {
+    id: "08",
+    outlet: "El Intercambiador Express",
+    date: "Febrero 2017",
+    kind: "2 artículos",
+    titles: ["Kem Weber, diseñar para Walt Disney", "La estancia secreta de Miguel Ángel"],
+    image: { src: "/images/press/08-kem-weber-miguel-angel.webp", width: 722, height: 960 },
+    large: "/images/press/08-kem-weber-miguel-angel-grande.webp",
+    alt: "Páginas de El Intercambiador Express con los artículos «Kem Weber, diseñar para Walt Disney», «La estancia secreta de Miguel Ángel», de Carlos Sánchez de Medina",
+  },
+  {
+    id: "09",
+    outlet: "El Intercambiador Express",
+    date: "Abril 2018",
+    kind: "3 artículos",
+    titles: ["Las que cosen para la calle", "Andaluzas de barrio", "Valientes de costura"],
+    image: { src: "/images/press/09-las-que-cosen-para-la-calle.webp", width: 768, height: 960 },
+    large: "/images/press/09-las-que-cosen-para-la-calle-grande.webp",
+    alt: "Páginas de El Intercambiador Express con los artículos «Las que cosen para la calle», «Andaluzas de barrio», «Valientes de costura», de Carlos Sánchez de Medina",
+  },
+  {
+    id: "14",
+    outlet: "El Intercambiador Express",
+    date: "Mayo 2019",
+    kind: "Artículo",
+    titles: ["Flamencas 5G"],
+    image: { src: "/images/press/14-flamencas-5g.webp", width: 960, height: 640 },
+    large: "/images/press/14-flamencas-5g-grande.webp",
+    alt: "Páginas de El Intercambiador Express con el artículo «Flamencas 5G», de Carlos Sánchez de Medina",
+  },
+  {
+    id: "15",
+    outlet: "El Intercambiador Express",
+    date: "Mayo 2019",
+    kind: "Artículo",
+    titles: ["Rojo Fortuny"],
+    image: { src: "/images/press/15-rojo-fortuny-intercambiador.webp", width: 734, height: 960 },
+    large: "/images/press/15-rojo-fortuny-intercambiador-grande.webp",
+    alt: "Páginas de El Intercambiador Express con el artículo «Rojo Fortuny», de Carlos Sánchez de Medina",
   },
 ];
 
@@ -219,13 +420,29 @@ export default function ArchivePage() {
                 <summary>
                   <span>{String(groupIndex + 1).padStart(2, "0")}</span>
                   <h3>{group.title}</h3>
-                  <b>{group.items.length}</b>
+                  <b>{group.items.length + (group.audio ? 1 : 0)}</b>
                   <i aria-hidden="true">+</i>
                 </summary>
                 <div className="archive-links">
+                  {group.audio ? (
+                    <div className="archive-audio">
+                      <span>01</span>
+                      <span>{group.audio.label}</span>
+                      <span>{group.audio.detail}</span>
+                      {/* eslint-disable-next-line jsx-a11y/media-has-caption -- La emisora entrega el corte sin subtítulos ni transcripción. */}
+                      <audio
+                        controls
+                        preload="none"
+                        aria-label={group.audio.label}
+                        src={group.audio.src}
+                      >
+                        Tu navegador no puede reproducir este audio.
+                      </audio>
+                    </div>
+                  ) : null}
                   {group.items.map(([label, href], itemIndex) => (
                     <a href={href} target="_blank" rel="noreferrer" key={href}>
-                      <span>{String(itemIndex + 1).padStart(2, "0")}</span>
+                      <span>{String(itemIndex + (group.audio ? 2 : 1)).padStart(2, "0")}</span>
                       <span>{label}</span>
                       <span>{new URL(href).hostname.replace("www.", "")}</span>
                     </a>
@@ -237,59 +454,16 @@ export default function ArchivePage() {
 
           <div className="press-pieces">
             <div className="press-pieces-heading">
-              <p className="eyebrow">Papel y antena</p>
-              <h2>En papel y en radio.</h2>
+              <p className="eyebrow">Papel</p>
+              <h2>En papel.</h2>
               <p>
-                Colaboraciones que solo existen impresas o emitidas y que se recogen
-                aquí en su forma original.
+                Artículos, entrevistas y colaboraciones publicados en revistas y
+                periódicos, recogidos aquí en su forma original. Pulsa una página
+                para leerla ampliada.
               </p>
             </div>
 
-            <div className="press-pieces-grid">
-              <Reveal as="article" className="press-piece press-piece-print">
-                <div className="press-piece-sheet">
-                  <img
-                    src="/images/media/telva-foto-datada-gwyneth-paltrow.webp"
-                    alt="Página de la sección Foto datada de TELVA firmada por Carlos Sánchez de Medina Alcina, con una imagen de Gwyneth Paltrow en 1995"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="press-piece-meta">
-                  <span>Revista · Papel</span>
-                  <span>Octubre 2026</span>
-                </div>
-                <p className="eyebrow">TELVA</p>
-                <h3>Foto datada: 1995, Gwyneth Paltrow</h3>
-                <p className="press-piece-description">
-                  Invitado en la sección Foto datada para revisar el minimalismo de los
-                  noventa a partir de una imagen de Gwyneth Paltrow vestida de Calvin
-                  Klein.
-                </p>
-              </Reveal>
-
-              <Reveal as="article" className="press-piece press-piece-audio" delay={90}>
-                <div className="press-piece-meta">
-                  <span>Radio · 22 min</span>
-                  <span>2026</span>
-                </div>
-                <p className="eyebrow">Radio Euskadi</p>
-                <h3>De cintura para abajo: el final del pantalón pitillo</h3>
-                <p className="press-piece-description">
-                  Colaboración como especialista en la sección de moda del programa,
-                  dedicada al debate sobre si el pantalón pitillo ha llegado a su fin.
-                </p>
-                {/* eslint-disable-next-line jsx-a11y/media-has-caption -- La emisora entrega el corte sin subtítulos ni transcripción. */}
-                <audio
-                  className="press-piece-player"
-                  controls
-                  preload="metadata"
-                  aria-label="De cintura para abajo, el final del pantalón pitillo, en Radio Euskadi"
-                  src="/api/audio/radio-euskadi-de-cintura-para-abajo-pitillos.mp3"
-                >
-                  Tu navegador no puede reproducir este audio.
-                </audio>
-              </Reveal>
-            </div>
+            <PressGallery items={pressClippings} />
           </div>
         </div>
       </section>

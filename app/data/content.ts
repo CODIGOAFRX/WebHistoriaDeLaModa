@@ -112,6 +112,13 @@ export type Conference = {
 
 export const conferences: Conference[] = [
   {
+    title: "¿Por qué el talento no basta para vender moda?",
+    context: "Charla en la presentación del libro «Soy diseñador, quiero vender» · Hotel Meliá Granada",
+    duration: "Charla",
+    year: "2026",
+    videoId: "CNTZhr29hXU",
+  },
+  {
     title: "La historia de la moda en 10 vestidos",
     context: "5 MAM Fashion Forum · Museo del Automóvil y la Moda de Málaga",
     duration: "16 de abril",
@@ -153,6 +160,40 @@ export const conferences: Conference[] = [
     duration: "30 min",
     year: "2011",
     videoId: "54r-yw9Ghcs",
+  },
+];
+
+export type RecentTalk = {
+  /** Fecha ISO del acto. */
+  date: string;
+  kind: string;
+  title: string;
+  venue: string;
+  href: string;
+};
+
+/** Últimas intervenciones, de la más reciente a la más antigua. */
+export const recentTalks: RecentTalk[] = [
+  {
+    date: "2026-12-02",
+    kind: "Conferencia",
+    title: "La construcción de las apariencias: moda, cuerpo y poder en tiempos de Álvaro de Bazán",
+    venue: "Jornadas Baztianas. Álvaro de Bazán y la Granada del siglo XVI",
+    href: "https://www.visitart.es/es/proximas-visitas/jornadas-baztianas-alvaro-de-bazan-y-la-granada-del-siglo-xvi-24112026072436438",
+  },
+  {
+    date: "2026-11-19",
+    kind: "Mesa redonda",
+    title: "Una mirada gitana en los museos",
+    venue: "20 años del Museo Etnológico de la Mujer Gitana · Granada",
+    href: "https://estaciondiseno.es/20-anos-del-museo-etnologico-de-la-mujer-gitana/",
+  },
+  {
+    date: "2026-11-13",
+    kind: "Conferencia",
+    title: "Cuestión de gustos: la historia de la moda a través del color",
+    venue: "Victoria Museum · Barcelona",
+    href: "https://victoriamuseum.com.ua/en/",
   },
 ];
 

@@ -1,5 +1,23 @@
 import assert from "node:assert/strict";
+import { register } from "node:module";
 import test from "node:test";
+
+// En workerd, `env` de `cloudflare:workers` son los bindings del Worker. Aquí se
+// sustituye por un objeto compartido que cada prueba rellena con su `ASSETS`.
+globalThis.__workerEnv ??= {};
+register(
+  `data:text/javascript,${encodeURIComponent(`
+    export async function resolve(specifier, context, next) {
+      if (specifier === "cloudflare:workers") {
+        return {
+          url: "data:text/javascript,export const env = globalThis.__workerEnv;",
+          shortCircuit: true,
+        };
+      }
+      return next(specifier, context);
+    }
+  `)}`,
+);
 
 const KEY = "radio-euskadi-de-cintura-para-abajo-pitillos.mp3";
 const SIZE = 4096;
@@ -24,9 +42,13 @@ function originStub({ honourRange = false } = {}) {
   };
 }
 
-async function fetchAudio(pathname, { headers = {}, origin = originStub() } = {}) {
+async function fetchAudio(
+  pathname,
+  { headers = {}, origin = originStub(), assets = async () => new Response("Not found", { status: 404 }) } = {},
+) {
   const realFetch = globalThis.fetch;
   globalThis.fetch = origin;
+  globalThis.__workerEnv.ASSETS = { fetch: assets };
   try {
     const workerUrl = new URL("../dist/server/index.js", import.meta.url);
     workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}-${pathname}`);
@@ -34,7 +56,7 @@ async function fetchAudio(pathname, { headers = {}, origin = originStub() } = {}
 
     return await worker.fetch(
       new Request(`http://localhost${pathname}`, { headers: { host: "localhost", ...headers } }),
-      { ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) } },
+      { ASSETS: { fetch: assets } },
       { waitUntil() {}, passThroughOnException() {} },
     );
   } finally {
@@ -94,4 +116,15 @@ test("la ruta no sirve archivos ajenos al audio publicado", async () => {
     const response = await fetchAudio(pathname);
     assert.equal(response.status, 404, pathname);
   }
+});
+
+test("en producción lee el MP3 del binding ASSETS, no de su propio dominio", async () => {
+  const stub = originStub();
+  const response = await fetchAudio(`/api/audio/${KEY}`, {
+    headers: { range: "bytes=0-99" },
+    origin: async () => new Response("Not found", { status: 404 }),
+    assets: async (input, init) => stub(input, init),
+  });
+  assert.equal(response.status, 206);
+  assert.equal(response.headers.get("content-range"), `bytes 0-99/${SIZE}`);
 });
