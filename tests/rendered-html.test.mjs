@@ -39,7 +39,7 @@ test("server-renders the finished Historia de la Moda homepage", async () => {
   assert.match(html, /<html[^>]*lang="es"/i);
   assert.match(html, /Historia de la Moda/i);
   assert.match(html, /La moda[\s\S]*tambi.n[\s\S]*se piensa/i);
-  assert.match(html, /\+400\.000/);
+  assert.match(html, /\+450\.000/);
   assert.match(html, /Carlos S.nchez de Medina Alcina/i);
   const aboutLead = html.match(/<p[^>]*class="about-lead"[^>]*>([\s\S]*?)<\/p>/i)?.[1] ?? "";
   const normalizedAboutLead = aboutLead.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();

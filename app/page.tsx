@@ -191,7 +191,7 @@ export default function Home() {
           </div>
 
           <Reveal className="impact-number">
-            <strong>+400.000</strong>
+            <strong>+450.000</strong>
             <span>personas siguen el proyecto en Instagram</span>
           </Reveal>
 

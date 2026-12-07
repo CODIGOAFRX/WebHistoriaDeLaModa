@@ -109,29 +109,6 @@ export default function ConferencesPage() {
         </Reveal>
       </section>
 
-      <section className="recent-talks shell section-pad" aria-labelledby="recent-talks-title">
-        <div className="recent-talks-heading">
-          <p className="eyebrow">Agenda reciente</p>
-          <h2 id="recent-talks-title">Las últimas.</h2>
-          <p>Conferencias y mesas redondas impartidas en los últimos meses.</p>
-        </div>
-
-        <ol className="recent-talks-list">
-          {recentTalks.map((talk, index) => (
-            <Reveal as="li" className="recent-talk" key={talk.href} delay={index * 45}>
-              <a href={talk.href} target="_blank" rel="noreferrer">
-                <time dateTime={talk.date}>{formatLongDate(talk.date)}</time>
-                <div>
-                  <p>{talk.kind}</p>
-                  <h3>{talk.title}</h3>
-                  <span>{talk.venue}</span>
-                </div>
-              </a>
-            </Reveal>
-          ))}
-        </ol>
-      </section>
-
       <div className="shell section-pad-sm">
         <div
           className="section-rule"
@@ -186,6 +163,33 @@ export default function ConferencesPage() {
             );
           })}
         </div>
+      </section>
+
+      <div className="shell section-pad-sm">
+        <div className="section-rule" role="separator" aria-label="Últimas conferencias" />
+      </div>
+
+      <section className="recent-talks shell section-pad" aria-labelledby="recent-talks-title">
+        <div className="recent-talks-heading">
+          <p className="eyebrow">Agenda reciente</p>
+          <h2 id="recent-talks-title">Las últimas.</h2>
+          <p>Conferencias y mesas redondas impartidas en los últimos meses.</p>
+        </div>
+
+        <ol className="recent-talks-list">
+          {recentTalks.map((talk, index) => (
+            <Reveal as="li" className="recent-talk" key={talk.href} delay={index * 45}>
+              <a href={talk.href} target="_blank" rel="noreferrer">
+                <time dateTime={talk.date}>{formatLongDate(talk.date)}</time>
+                <div>
+                  <p>{talk.kind}</p>
+                  <h3>{talk.title}</h3>
+                  <span>{talk.venue}</span>
+                </div>
+              </a>
+            </Reveal>
+          ))}
+        </ol>
       </section>
 
       <section className="speaker-cta">
